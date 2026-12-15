@@ -111,6 +111,17 @@ The package includes precompiled binaries alongside Prefab metadata to allow dir
 3. Click the **Run workflow** dropdown menu.
 4. Input your target OpenSSL version (e.g., `3.5.6`) and trigger the execution.
 
+The AAR is attached to the workflow run as an artifact.
+
+### Creating a GitHub Release
+
+Push a tag named `openssl-<version>`. The workflow builds that OpenSSL version and creates a GitHub release with the AAR attached:
+
+```bash
+git tag openssl-3.5.6
+git push origin openssl-3.5.6
+```
+
 ### Local Environment
 
 Ensure your local machine has `curl`, `make`, and `python3` installed, and that your Android SDK/NDK path is exported.
