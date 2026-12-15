@@ -122,6 +122,10 @@ git tag openssl-3.5.6
 git push origin openssl-3.5.6
 ```
 
+### JitPack
+
+Apps consume the AAR from JitPack as `com.github.nextcloud-releases:android-openssl:<tag>`. JitPack builds it from the tag, named `<openssl version>` or `<openssl version>.<build>` (e.g. `3.5.10` or `3.5.10.1`); the first three parts select the OpenSSL release. JitPack caches the build of a tag, so a corrected build needs a new build number.
+
 ### Local Environment
 
 Ensure your local machine has `curl`, `make`, and `python3` installed, and that your Android SDK/NDK path is exported.

@@ -3,7 +3,9 @@ jdk:
 
 before_install:
   - chmod +x build-android.sh
-  - ./build-android.sh
+  # JitPack's VERSION is the requested tag, <openssl version>[.<build>];
+  # its first three parts select the OpenSSL release to build.
+  - ./build-android.sh "$(echo "${VERSION}" | grep -Eo '^[0-9]+\.[0-9]+\.[0-9]+')"
   - mv openssl-*.aar openssl-${VERSION}.aar
 
 install:
